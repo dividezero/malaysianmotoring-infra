@@ -70,8 +70,8 @@ export const config: SiteConfig = {
   stackName: 'MalaysianMotoring',
 
   account: process.env.CDK_DEFAULT_ACCOUNT,
-  // Malaysia region. Change to 'ap-southeast-1' (Singapore) if preferred.
-  region: 'ap-southeast-5',
+  // Singapore. 'ap-southeast-5' (Malaysia) is the alternative.
+  region: 'ap-southeast-1',
 
   primaryHost: 'www.malaysianmotoring.com',
   wordpressPath: '/web',

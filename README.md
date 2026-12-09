@@ -10,7 +10,7 @@ Visitors ──https──> CloudFront ──http + secret header──> EC2 (Ub
 
 | Piece | Default | Change in |
 | --- | --- | --- |
-| Region | `ap-southeast-5` (Malaysia) | `lib/config.ts` → `region` |
+| Region | `ap-southeast-1` (Singapore) | `lib/config.ts` → `region` |
 | Web server | 1 × `t4g.small` (Graviton), Ubuntu 24.04, 30 GiB gp3, PHP 8.4 via the ondrej PPA | `instanceType`, `ubuntuRelease`, `phpVersion` |
 | Database | RDS MySQL 8.4, `db.t4g.micro`, 20 GiB gp3 (grows to 100), single-AZ, 7-day backups, deletion protection | `dbInstanceType`, `dbMultiAz`, … |
 | CDN | CloudFront, price class 200 (includes Asia), anonymous pages cached 300 s | `priceClass`, `pageCacheSeconds` |
@@ -40,7 +40,7 @@ Nginx replaces the `no-store` headers the old site sends on every page with `pub
 
 - Node.js 20+ and AWS credentials for the target account (`aws configure sso` or similar).
 - `npm ci`
-- Once per account/region: `npx cdk bootstrap aws://<account>/ap-southeast-5` (and `us-east-1` if you use the certificate stack).
+- Once per account/region: `npx cdk bootstrap aws://<account>/ap-southeast-1` (and `us-east-1` if you use the certificate stack).
 
 ## Deploy
 
