@@ -98,6 +98,6 @@ export const config: SiteConfig = {
   priceClass: '200',
   pageCacheSeconds: 300,
   serverBackupRetentionDays: 14,
-  alarmEmail: undefined,
+  alarmEmail: 'hazlan@gmail.com',
   cloudFrontPrefixListId: undefined,
 };
