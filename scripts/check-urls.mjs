@@ -76,6 +76,18 @@ function extractTitle(html) {
 }
 const norm = (t) => decode(t).toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
+// The live site prints PHP notices before the JSON on some REST responses; skip them.
+function parseRestJson(body, label) {
+  try { return JSON.parse(body); } catch {}
+  const i = body.search(/\[\s*\{|\{\s*"/);
+  if (i < 0) return null;
+  try {
+    const data = JSON.parse(body.slice(i));
+    console.warn(`  warning: ${label}: skipped ${i} bytes of non-JSON output before the data`);
+    return data;
+  } catch { return null; }
+}
+
 // ---------------------------------------------------------------- Collect URLs
 async function restAll(type, fields = 'link,title,name') {
   const items = [];
@@ -83,7 +95,8 @@ async function restAll(type, fields = 'link,title,name') {
     const r = await get(`${LIVE}/wp-json/wp/v2/${type}?per_page=100&page=${page}&_fields=${fields}`, { json: true });
     if (r.status !== 200) break;
     let data;
-    try { data = JSON.parse(r.body); } catch { break; }
+    data = parseRestJson(r.body, `${type} page ${page}`);
+    if (data === null) break;
     if (!Array.isArray(data) || data.length === 0) break;
     items.push(...data);
     const totalPages = Number(r.headers.get('x-wp-totalpages') || 1);
@@ -191,7 +204,8 @@ async function restAllFrom(base, type, fields) {
     const r = await get(`${base}/wp-json/wp/v2/${type}?per_page=100&page=${page}&_fields=${fields}&status=publish`, { json: true });
     if (r.status !== 200) break;
     let data;
-    try { data = JSON.parse(r.body); } catch { break; }
+    data = parseRestJson(r.body, `${type} page ${page}`);
+    if (data === null) break;
     if (!Array.isArray(data) || !data.length) break;
     items.push(...data);
     if (page >= Number(r.headers.get('x-wp-totalpages') || 1)) break;
@@ -279,7 +293,7 @@ for (const id of liveMediaIds) {
   let m = mediaById.get(id);
   if (!m) {
     const r = await get(`${LIVE}/wp-json/wp/v2/media/${id}?_fields=id,source_url`, { json: true });
-    try { m = JSON.parse(r.body); } catch { m = null; }
+    m = parseRestJson(r.body, `media ${id}`);
   }
   if (m?.source_url) addImage(m.source_url, null, 'featured image');
 }
