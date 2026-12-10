@@ -4,3 +4,4 @@ cdk.out/
 !assets/*.js
 *.d.ts
 .cdk.staging/
+reports/
