@@ -1,0 +1,7 @@
+node_modules/
+cdk.out/
+*.js
+!assets/*.js
+*.d.ts
+.cdk.staging/
+reports/
